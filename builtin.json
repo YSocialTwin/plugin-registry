@@ -321,7 +321,8 @@
       "directory": "reactive_agents",
       "repo": "YSocialTwin/reactive_agents",
       "branch": "main",
-      "private": true
+      "private": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "frontend_adds_on",
@@ -334,7 +335,8 @@
       "directory": "frontend_adds-on",
       "repo": "YSocialTwin/frontend_adds-on",
       "branch": "main",
-      "private": true
+      "private": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "scenario_design",
@@ -347,7 +349,8 @@
       "directory": "ScenarioDesign",
       "repo": "YSocialTwin/ScenarioDesign",
       "branch": "main",
-      "private": true
+      "private": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "training_modules",
@@ -360,7 +363,8 @@
       "directory": "TrainingModules",
       "repo": "YSocialTwin/TrainingModules",
       "branch": "main",
-      "private": true
+      "private": true,
+      "min_ysocial_version": "4.1.0"
     }
   ]
 }

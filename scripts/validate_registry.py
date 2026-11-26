@@ -31,7 +31,7 @@ BUILTIN_FILE = Path(__file__).resolve().parents[1] / "builtin.json"
 BUILTIN_FIELDS = {
     "key", "label", "description", "group", "group_label", "category", "category_label",
     "directory", "repo", "branch", "install_commands", "validate_entrypoints",
-    "validate_import", "private", "visible_to_usernames", "seed",
+    "validate_import", "private", "visible_to_usernames", "seed", "min_ysocial_version",
 }  # fmt: skip
 BUILTIN_REQUIRED = (
     "key", "label", "group", "group_label", "category", "category_label",
@@ -89,6 +89,9 @@ def validate_builtin(payload) -> list[str]:
             errors.append(f"{where}: invalid directory")
         if not BRANCH_RE.match(str(entry.get("branch", "main"))):
             errors.append(f"{where}: invalid branch")
+        minimum = entry.get("min_ysocial_version")
+        if minimum is not None and not re.match(r"^\d+(\.\d+){0,3}$", str(minimum)):
+            errors.append(f"{where}: min_ysocial_version must look like 4.0.0")
         for field, seen, value in (
             ("key", keys, str(entry.get("key", ""))),
             ("directory", dirs, directory.lower()),

@@ -38,7 +38,8 @@
           "validate_import": { "type": "string" },
           "private": { "type": "boolean" },
           "visible_to_usernames": { "type": "array", "items": { "type": "string" } },
-          "seed": { "type": "boolean" }
+          "seed": { "type": "boolean" },
+          "min_ysocial_version": { "type": "string", "pattern": "^\\d+(\\.\\d+){0,3}$" }
         }
       }
     }

@@ -38,6 +38,9 @@ This repository is the only place where plugins are described. YSocial keeps a g
 it is edited by hand or is behind this repository). To change a built-in plugin: edit `builtin.json`
 here, then run the sync script in YSocial and release.
 
+A built-in entry may carry `min_ysocial_version` (like `4.1.0`): a YSocial older than that does not list the plugin, so a plugin
+that needs a newer core is never offered to an older one.
+
 ## Trust levels
 
 | Level | Meaning | What the user sees |

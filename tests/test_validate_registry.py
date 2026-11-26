@@ -119,3 +119,11 @@ def test_schema_file_lists_the_same_fields():
     schema = json.loads((ROOT / "registry.schema.json").read_text())
     props = schema["properties"]["plugins"]["items"]["properties"]
     assert set(props) == v.KNOWN_FIELDS
+
+
+def test_builtin_entries_may_require_a_minimum_core():
+    payload = _builtin()
+    payload["plugins"][0]["min_ysocial_version"] = "4.1.0"
+    assert v.validate_builtin(payload) == []
+    payload["plugins"][0]["min_ysocial_version"] = "next"
+    assert v.validate_builtin(payload)
