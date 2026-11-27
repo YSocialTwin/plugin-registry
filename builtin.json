@@ -57,7 +57,8 @@
       ],
       "validate_import": "y_server",
       "private": false,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "forum_client",
@@ -115,7 +116,8 @@
       ],
       "validate_import": "y_server",
       "private": false,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "hpc_simulator",
@@ -174,7 +176,8 @@
       ],
       "validate_import": "YPhotoSharing",
       "private": true,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "instant_messaging",
@@ -204,7 +207,8 @@
       ],
       "validate_import": "yinstantmessaging",
       "private": true,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "dating",
@@ -234,7 +238,8 @@
       ],
       "validate_import": "YDating",
       "private": true,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "creator",
@@ -295,7 +300,8 @@
       ],
       "validate_import": "YForum",
       "private": true,
-      "seed": true
+      "seed": true,
+      "min_ysocial_version": "4.1.0"
     },
     {
       "key": "federation",
