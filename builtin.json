@@ -268,7 +268,7 @@
         "requirements.txt"
       ],
       "validate_import": "YCreator",
-      "private": false,
+      "private": true,
       "seed": true,
       "min_ysocial_version": "4.1.0"
     },
