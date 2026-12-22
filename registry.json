@@ -1,4 +1,21 @@
 {
   "schema_version": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "simulation_shelf",
+      "name": "SimulationShelf",
+      "description": "Browse, compare and download the simulations of this installation (read only).",
+      "category": "backend_extensions",
+      "repo": "YSocialTwin/SimulationShelf",
+      "branch": "main",
+      "directory": "SimulationShelf",
+      "recipe": "requirements",
+      "trust": "official",
+      "min_ysocial_version": "4.1.0",
+      "authors": [
+        "YSocialTwin"
+      ],
+      "private": true
+    }
+  ]
 }

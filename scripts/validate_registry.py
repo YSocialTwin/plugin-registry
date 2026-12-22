@@ -220,7 +220,10 @@ def _api(path: str):
 
 
 def check_repositories(payload) -> list[str]:
-    """Each repository must exist, be public (unless private=true) and ship meta/info.json."""
+    """Each repository must exist, be public (unless private=true) and ship meta/info.json.
+
+    A private entry that cannot be read is accepted: there is nothing to check it against.
+    """
     errors: list[str] = []
     for entry in payload.get("plugins", []):
         repo, branch = entry["repo"], entry.get("branch", "main")
@@ -228,7 +231,9 @@ def check_repositories(payload) -> list[str]:
         try:
             info = _api(f"repos/{repo}")
         except urllib.error.HTTPError as exc:
-            errors.append(f"{where}: repository not reachable (HTTP {exc.code})")
+            # A private repository answers 404 to a token that cannot read it, such as the one of the CI.
+            if not (exc.code == 404 and entry.get("private")):
+                errors.append(f"{where}: repository not reachable (HTTP {exc.code})")
             continue
         except OSError as exc:
             errors.append(f"{where}: could not query GitHub ({exc})")

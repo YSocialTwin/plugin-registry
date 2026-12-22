@@ -127,3 +127,13 @@ def test_builtin_entries_may_require_a_minimum_core():
     assert v.validate_builtin(payload) == []
     payload["plugins"][0]["min_ysocial_version"] = "next"
     assert v.validate_builtin(payload)
+
+
+def test_an_unreadable_repository_is_accepted_only_for_private_entries(monkeypatch):
+    def not_found(path):
+        raise v.urllib.error.HTTPError(path, 404, "Not Found", None, None)
+
+    monkeypatch.setattr(v, "_api", not_found)
+    entry = {"id": "some_plugin", "repo": "YSocialTwin/some-plugin"}
+    assert v.check_repositories({"plugins": [entry]})
+    assert v.check_repositories({"plugins": [{**entry, "private": True}]}) == []
